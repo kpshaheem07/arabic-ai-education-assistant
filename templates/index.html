@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arabic AI Education Assistant</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">ع</div>
+      <div>
+        <p class="eyebrow">Arabic AI education project <small class="translation" lang="ar" dir="rtl">(مشروع التعليم العربي)</small></p>
+        <h1>Arabic Education Assistant <small class="translation" lang="ar" dir="rtl">(مساعد التعليم العربي)</small></h1>
+      </div>
+      <span class="status-pill"><span></span> Prototype <small class="translation" lang="ar" dir="rtl">(نموذج أولي)</small></span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">From image to understanding <small class="translation" lang="ar" dir="rtl">(من الصورة إلى الفهم)</small></p>
+        <h2>Tools for learning and assessment <small class="translation" lang="ar" dir="rtl">(أدوات للتعلّم والتقييم)</small></h2>
+        <p class="intro-copy">
+          Upload an image for an Arabic caption, or compare a student's answer with the teacher's answer.
+          <small class="translation translation-block" lang="ar" dir="rtl">ارفع صورة لإنشاء وصف عربي، أو قارن إجابة الطالب بإجابة المعلم.</small>
+        </p>
+      </section>
+
+      <section class="feature-grid">
+        <article class="card">
+          <div class="card-heading">
+            <span class="step-number">1</span>
+            <div>
+              <p class="eyebrow">Computer Vision + Language <small class="translation" lang="ar" dir="rtl">(رؤية حاسوبية + لغة)</small></p>
+              <h2>Arabic image caption <small class="translation" lang="ar" dir="rtl">(وصف الصورة بالعربية)</small></h2>
+            </div>
+          </div>
+          <p class="card-copy">The model looks at the image and creates a caption in Arabic.
+            <small class="translation translation-block" lang="ar" dir="rtl">يرى النموذج محتوى الصورة، ثم ينشئ وصفاً باللغة العربية.</small>
+          </p>
+
+          <form method="post" enctype="multipart/form-data" class="form-stack">
+            <input type="hidden" name="action" value="caption">
+            <label class="upload-box" for="image">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong>Choose an image <small class="translation" lang="ar" dir="rtl">(اختر صورة)</small></strong>
+              <span>PNG, JPG, or WEBP, up to 4 MB <small class="translation" lang="ar" dir="rtl">(حتى ٤ ميغابايت)</small></span>
+              <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required>
+            </label>
+            <button class="button button-primary" type="submit">Generate Arabic caption <small class="translation" lang="ar" dir="rtl">(إنشاء وصف عربي)</small></button>
+          </form>
+
+          {% if caption_error %}
+            <div class="message message-error" role="alert">{{ caption_error }}</div>
+          {% endif %}
+          {% if caption_result %}
+            <div class="result-panel">
+              <p class="eyebrow">Arabic caption <small class="translation" lang="ar" dir="rtl">(الوصف العربي)</small></p>
+              <p class="arabic-result" lang="ar" dir="rtl">{{ caption_result.arabic }}</p>
+              <details>
+                <summary>Show the English caption <small class="translation" lang="ar" dir="rtl">(عرض الوصف الإنجليزي قبل الترجمة)</small></summary>
+                <p>{{ caption_result.english }}</p>
+              </details>
+            </div>
+          {% endif %}
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <span class="step-number step-number-alt">2</span>
+            <div>
+              <p class="eyebrow">Arabic Language Processing <small class="translation" lang="ar" dir="rtl">(معالجة اللغة العربية)</small></p>
+              <h2>Student answer scoring <small class="translation" lang="ar" dir="rtl">(تقييم إجابة الطالب)</small></h2>
+            </div>
+          </div>
+          <p class="card-copy">The system compares the student's answer with the teacher's answer and estimates a score.
+            <small class="translation translation-block" lang="ar" dir="rtl">يقارن النظام إجابة الطالب بإجابة المعلم ويقدّر الدرجة.</small>
+          </p>
+
+          <form method="post" class="form-stack">
+            <input type="hidden" name="action" value="grade">
+            <label>
+              <span>Question <small class="translation" lang="ar" dir="rtl">(السؤال)</small></span>
+              <textarea name="question" rows="2" dir="rtl" lang="ar" placeholder="Write the question in Arabic (اكتب السؤال بالعربية)" required>{{ grade_form.question }}</textarea>
+            </label>
+            <label>
+              <span>Teacher's reference answer <small class="translation" lang="ar" dir="rtl">(الإجابة النموذجية للمعلم)</small></span>
+              <textarea name="reference_answer" rows="3" dir="rtl" lang="ar" placeholder="Write the teacher's answer in Arabic (اكتب إجابة المعلم بالعربية)" required>{{ grade_form.reference_answer }}</textarea>
+            </label>
+            <label>
+              <span>Student's answer <small class="translation" lang="ar" dir="rtl">(إجابة الطالب)</small></span>
+              <textarea name="student_answer" rows="3" dir="rtl" lang="ar" placeholder="Write the student's answer in Arabic (اكتب إجابة الطالب بالعربية)" required>{{ grade_form.student_answer }}</textarea>
+            </label>
+            <button class="button button-secondary" type="submit">Calculate similarity score <small class="translation" lang="ar" dir="rtl">(احسب درجة التشابه)</small></button>
+          </form>
+
+          {% if grade_error %}
+            <div class="message message-error" role="alert">{{ grade_error }}</div>
+          {% endif %}
+          {% if grade_result %}
+            <div class="result-panel">
+              <div class="score-row">
+                <div>
+                  <p class="eyebrow">Estimated score <small class="translation" lang="ar" dir="rtl">(الدرجة التقريبية)</small></p>
+                  <strong class="score-value">{{ grade_result.score }}<span> / {{ grade_result.max_score }}</span></strong>
+                </div>
+                <div class="similarity-value">{{ grade_result.percent }}<span>% similarity <small class="translation" lang="ar" dir="rtl">(نسبة التشابه)</small></span></div>
+              </div>
+              <p class="small-note">
+                This compares the two texts; it does not fully judge whether the answer is correct.
+                <small class="translation translation-block" lang="ar" dir="rtl">هذه مقارنة بين النصين، وليست حكماً كاملاً على صحة الإجابة.</small>
+              </p>
+              {% if grade_result.shared_words %}
+                <p class="shared-words"><strong>Shared words <small class="translation" lang="ar" dir="rtl">(كلمات مشتركة)</small>:</strong> <span lang="ar" dir="rtl">{{ grade_result.shared_words | join("، ") }}</span></p>
+              {% endif %}
+            </div>
+          {% endif %}
+        </article>
+      </section>
+
+      <p class="page-note">
+        Learning project: the image model needs Flickr8k training first.
+        <small class="translation translation-block" lang="ar" dir="rtl">المشروع يحتاج إلى تدريب نموذج الصور على Flickr8k أولاً.</small>
+      </p>
+    </main>
+  </body>
+</html>

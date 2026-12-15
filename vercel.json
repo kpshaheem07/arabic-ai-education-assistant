@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "maxDuration": 300,
+      "includeFiles": "models/captioner.pt",
+      "excludeFiles": "{data/**,.venv/**,__pycache__/**,train_captioner.py,train_captioner_advanced.py,static/**}"
+    }
+  }
+}
