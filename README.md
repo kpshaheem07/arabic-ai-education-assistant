@@ -64,7 +64,7 @@ This follows the requested baseline method. It estimates wording similarity, not
 
 ## Deploy to Vercel
 
-Vercel can detect a Flask app from app.py and requirements.txt. It uses the Python runtime, so the local .venv and Flickr8k training data are not uploaded. The trained models/captioner.pt checkpoint is included by vercel.json and must exist before deployment.
+Vercel can detect a Flask app from app.py and requirements.txt. It uses the Python runtime, so the local .venv and Flickr8k training data are not uploaded. The trained models/captioner.pt checkpoint is included by vercel.json and must exist before deployment. The requirements file selects CPU-only PyTorch wheels because Vercel runs this app on CPU; CUDA/GPU packages are not needed and make the function much larger.
 
 The image upload is limited to 4 MB because Vercel Functions have a 4.5 MB request-body limit. Static CSS is in public/ so Vercel can serve it from its CDN.
 
@@ -74,8 +74,8 @@ To deploy:
 2. From this project folder, run git init, git add ., and git commit -m "Arabic AI education assistant".
 3. Add the new GitHub repository as the origin remote, then push the main branch.
 4. In Vercel, import that GitHub repository and deploy it. Vercel should detect the Flask app automatically.
-5. If Vercel reports that the Python function bundle is too large, add the Vercel environment variable VERCEL_SUPPORT_LARGE_FUNCTIONS=1 and redeploy. Current Vercel documentation says this opts a project into function bundles up to 5 GB. The project includes PyTorch and Transformers, which make the bundle much larger than a basic Flask site.
+5. In the Vercel project, add the environment variable VERCEL_SUPPORT_LARGE_FUNCTIONS=1 for Preview and Production, then redeploy. Vercel's Large Functions beta allows bundles up to 5 GB. The CPU-only PyTorch wheels reduce the bundle; the default CUDA-enabled PyTorch packages exceeded the standard limit.
 
-Vercel's Python runtime is currently in Beta. The first image request may be slow because it downloads the English-to-Arabic translator model. The translation model cache is directed to /tmp, which is temporary and may be downloaded again on a new function instance.
+The first image request may be slow because it downloads the English-to-Arabic translator model. The translation model cache is directed to /tmp, which is temporary and may be downloaded again on a new function instance.
 
 Flickr8k is needed to train the model locally, not at runtime. Do not commit the Flickr8k dataset or .venv. The trained captioner.pt file is included in Git so the deployed app can load the CNN-LSTM model. This educational model can still produce incorrect captions or answer scores.

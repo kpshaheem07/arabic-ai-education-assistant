@@ -1,7 +1,11 @@
+# Vercel runs this app on CPU; use CPU-only PyTorch wheels to avoid CUDA libraries.
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+
 Flask>=3.0,<4.0
 Pillow>=10.0
 scikit-learn>=1.4,<2.0
-torch>=2.2
-torchvision>=0.17
+torch==2.12.1
+torchvision==0.27.1
 transformers>=4.40,<5.0
 sentencepiece>=0.2
